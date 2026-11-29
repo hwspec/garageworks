@@ -3,9 +3,8 @@ name: Continuous Integration
 on: [push]
 
 jobs:
-  ci:
-    if: ${{ false }}
-    name: ci
+  sbt-test:
+    name: sbt test (Chisel / ChiselSim)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,7 +26,20 @@ jobs:
         run: |
           java -version
           sbt --version
-      - name: Setup garageworks and run tests
-        shell: bash
-        run: |
-          make -C python install
+      - name: sbt test
+        run: sbt test
+
+  gws-test:
+    name: gws (gwscript) tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install garageworks (editable)
+        run: pip install -e python/
+      - name: Run gws tests
+        run: pytest python/tests -v

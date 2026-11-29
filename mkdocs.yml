@@ -10,7 +10,9 @@ nav:
   - Tutorial (Chisel DUT): tutorial-chisel-dut.md
   - gwproj-example: gwproj-example.md
   - MCP with Claude Code: mcp-claudecode-example.md
-  - Development notes: development-notes.md
+  - Architecture: architecture.md
+  - AXI utilities: axi-utilities.md
+  - Dependencies: dependencies.md
   - Development status: development-status.md
 
 theme:

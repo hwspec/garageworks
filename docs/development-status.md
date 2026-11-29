@@ -2,7 +2,7 @@
 
 A running, concise record of what's implemented, what's been verified
 end-to-end, recent CLI-facing changes, and known limitations. Kept up to
-date as `gwscript` and the bridges evolve; see [development-notes.md](development-notes.md)
+date as `gwscript` and the bridges evolve; see [architecture.md](architecture.md)
 for the architecture itself.
 
 Last updated: 2026-10-31 (`cocotb`/`testhw` test-target arguments and
@@ -208,3 +208,16 @@ Last updated: 2026-10-31 (`cocotb`/`testhw` test-target arguments and
   `--updategwcd` (adding test components to an existing GWCD) and
   non-"simple" Verilog (interfaces, structs, generate blocks, non-ANSI port
   declarations) are not implemented.
+
+## Roadmap
+
+- AI-assisted generation of cocotb testbenches and AXI address maps
+  (`--gwcd` already covers AI-generated AXI dispatchers and their
+  Chisel-side ScalaTest specs)
+- A polished FPGA driver build script
+- Additional examples (e.g., streaming data feeder and receiver)
+- AXI4-Stream utilities and partial AXI4-Full support
+- Support for additional FPGA platforms, e.g. a `Backend` implementation for
+  AWS EC2 F2 (AWS FPGA / Amazon FPGA Image toolchain; F2 is the
+  current-generation AWS FPGA instance, succeeding F1 — verify instance
+  availability/toolchain details against AWS's own docs before starting)

@@ -40,7 +40,7 @@ editable mode: `pip install -e python/`.
 - **Verilator** for cocotb simulation (`sh misc/build_verilator.sh INSTDIR`,
   then add `INSTDIR/bin` to `PATH`)
 - FPGA tests additionally need **Vivado/Vitis** and an AMD Alveo V80 + AVED
-  board; see [docs/development-notes.md](docs/development-notes.md) for
+  board; see [docs/dependencies.md](docs/dependencies.md) for
   versions and setup.
 
 ## Try it: the SRV32I example

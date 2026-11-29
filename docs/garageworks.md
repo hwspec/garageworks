@@ -13,7 +13,9 @@ See [tutorial-chisel-dut.md](tutorial-chisel-dut.md) for how to test your own de
 [gwproj-example.md](gwproj-example.md) for a walkthrough of a complete example project,
 [mcp-claudecode-example.md](mcp-claudecode-example.md) for driving `gwscript` from
 Claude Code over MCP (including a remote FPGA host),
-[development-notes.md](development-notes.md) for GarageWorks' internals, and
+[architecture.md](architecture.md) for GarageWorks' internals,
+[axi-utilities.md](axi-utilities.md) for the Chisel-side AXI API reference,
+[dependencies.md](dependencies.md) for toolchain/environment setup, and
 [development-status.md](development-status.md) for what's implemented,
 verified, and known to be missing.
 

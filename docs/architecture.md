@@ -1,4 +1,4 @@
-# Development notes
+# Architecture
 
 Internals and background for anyone working on GarageWorks itself (as
 opposed to using it to test a design). See
@@ -82,92 +82,9 @@ A project can add its own backend as `module:ClassName` in a project-local
 
 The synthesizable Chisel side provides reusable modules for DUT-specific
 control/status registers, queues, memories, and test sequencing, built on
-the AXI utilities below. A JSON file generated from the Chisel side keeps
-design parameters and the AXI address map consistent across the DUT,
-dispatcher, and cocotb testbench.
+the AXI utilities described in [axi-utilities.md](axi-utilities.md). A JSON
+file generated from the Chisel side keeps design parameters and the AXI
+address map consistent across the DUT, dispatcher, and cocotb testbench.
 
-See [garageworks.md](garageworks.md) for Maven/PyPI package info.
-
-## AXI utilities for Chisel
-
-Tested on Chisel 7.9.0 and Verilator 5.044.
-
-The AXI utilities are not a full-featured AXI reference implementation.
-They provide minimal and clean interfaces, practical subsets of the
-protocol, and helpers that simplify testbench development.
-
-### AXI port bundles
-
-Predefined AXI bundles that can be directly instantiated in your Chisel
-modules:
-
-```scala
-class MyModule(AxiAddrBW: Int = 24) extends Module {
-  val io = IO(new Bundle {
-    val axi = new AxiLite32IO(AxiAddrBW)
-  })
-}
-```
-
-### Simplified bus functional models (BFMs)
-
-Example usage of the higher-level interface:
-
-```scala
-"test MyModule" should "pass" in {
-  simulate(new MyModule) { dut =>
-    val bfm = new Axi4Lite32BFM(dut)
-    bfm.initMaster()
-    val bresp = bfm.write(0x10, 0x123L)  // write 0x123 to the address 0x10
-    val (rdata, rresp) = bfm.read(0x10)  // read the address 0x10
-    ...
-  }
-}
-```
-
-Lower-level channel methods are also available when finer control is needed:
-`sendAW(...)`, `sendW(...)`, `sendSimulAWW(...)`, `recvB(...)`,
-`sendAR(...)`, `recvR(...)`.
-
-## Dependencies
-
-### Linux distro
-
-Tested with Ubuntu 24.04.4 LTS and Fedora 41 and 42. Any newer major Linux
-distro is expected to work.
-
-### SBT
-
-This project pins sbt 1.11.7 (see `project/build.properties`). sbt 2.x is
-not used yet because the Maven Central publishing plugins (`sbt-sonatype`,
-`sbt-pgp`) do not have a stable sbt 2.x build. The installed `sbt` launcher
-automatically fetches and uses the pinned version.
-
-### Verilator
-
-Verilator 5.044 has been tested. `sh misc/build_verilator.sh INSTDIR` builds
-and installs it locally; add `INSTDIR/bin` to `PATH`.
-
-### FPGA environment (Vivado/Vitis, AMD Alveo V80 + AVED)
-
-`fpgatiming`/`aved`/`buildhw`/`programhw` need Vivado/Vitis 2025.1 and the
-AVED Arm cross compiler on `PATH`, e.g.:
-
-```
-export XILINXD_LICENSE_FILE=...
-source $INSTDIR/2025.1/Vitis/settings64.sh
-export PATH="$INSTDIR/2025.1/gnu/armr5/lin/gcc-arm-none-eabi/bin:$PATH"
-```
-
-`programhw` also needs passwordless sudo for the PCIe rescan and `ami_tool`
-(`gwscript --sudoers` prints the line to add). See `python/garageworks/gwscript/config.py`'s
-module docstring for the full per-stage tool list.
-
-## Roadmap
-
-- AI-assisted generation of DUT-specific test components (AXI dispatchers,
-  address maps, Chisel/cocotb testbenches)
-- A polished FPGA driver build script
-- Additional examples (e.g., streaming data feeder and receiver)
-- AXI4-Stream utilities and partial AXI4-Full support
-- Support for additional FPGA platforms
+See [garageworks.md](garageworks.md) for Maven/PyPI package info, and
+[dependencies.md](dependencies.md) for toolchain/environment setup.

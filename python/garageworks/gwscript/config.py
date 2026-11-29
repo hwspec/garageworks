@@ -113,6 +113,7 @@ def load_config():
     setup_arg = _early_setup_arg(argv)
     gwcd_arg = _early_gwcd_arg(argv)
     clean_only = bool(_CLEAN_FLAGS & set(argv))
+    skip_wizard = bool(_SKIP_WIZARD_FLAGS & set(argv))
 
     if not CONFIG_FILE.exists():
         if setup_arg is not None:
@@ -123,7 +124,9 @@ def load_config():
             pass   # --gwcd owns its own validation/scaffolding; nothing to load yet
         elif clean_only:
             pass   # nothing to load; clean() only needs ROOT-derived paths
-        elif not _noninteractive() and not (_SKIP_WIZARD_FLAGS & set(argv)):
+        elif skip_wizard:
+            pass   # -h/--help/--version don't need a project; let argparse handle them
+        elif not _noninteractive():
             from . import setup_wizard   # local import: avoid a config<->setup_wizard cycle
             config = setup_wizard.run_setup_wizard(ROOT, CONFIG_FILE)
             JUST_SETUP = True
@@ -153,7 +156,7 @@ def load_config():
             key, value = line.split("=", 1)
             config[key.strip()] = value.strip()
 
-    if clean_only or gwcd_arg is not None:
+    if clean_only or gwcd_arg is not None or skip_wizard:
         return config
 
     required = ["chiseltop"]
