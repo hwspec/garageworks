@@ -19,6 +19,8 @@ jobs:
           jvm: temurin:17
       - name: Setup sbt
         uses: sbt/setup-sbt@v1
+        with:
+          sbt-runner-version: "1.11.7"
       - name: Setup Dependencies
         run: sudo apt-get install -y ccache
       - name: Install Verilator
