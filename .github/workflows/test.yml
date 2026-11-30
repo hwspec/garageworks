@@ -17,7 +17,8 @@ jobs:
         uses: coursier/setup-action@v1
         with:
           jvm: temurin:17
-          apps: sbt mill
+      - name: Setup sbt
+        uses: sbt/setup-sbt@v1
       - name: Setup Dependencies
         run: sudo apt-get install -y ccache
       - name: Install Verilator
