@@ -15,7 +15,8 @@ hs_err_pid*
 /.idea
 /build
 /generated
-/project
+/project/target
+/project/project
 /target
 /tests/*/fpga_*.py
 
