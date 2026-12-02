@@ -209,15 +209,23 @@ Last updated: 2026-10-31 (`cocotb`/`testhw` test-target arguments and
   non-"simple" Verilog (interfaces, structs, generate blocks, non-ANSI port
   declarations) are not implemented.
 
-## Roadmap
+## Todo
 
 - AI-assisted generation of cocotb testbenches and AXI address maps
   (`--gwcd` already covers AI-generated AXI dispatchers and their
   Chisel-side ScalaTest specs)
-- A polished FPGA driver build script
 - Additional examples (e.g., streaming data feeder and receiver)
 - AXI4-Stream utilities and partial AXI4-Full support
 - Support for additional FPGA platforms, e.g. a `Backend` implementation for
   AWS EC2 F2 (AWS FPGA / Amazon FPGA Image toolchain; F2 is the
   current-generation AWS FPGA instance, succeeding F1 — verify instance
   availability/toolchain details against AWS's own docs before starting)
+- Host-to-FPGA DMA support (bulk data movement, not just AXI4-Lite
+  register access). A related `pl_dma` AXI DMA IP + C/C++/Python API
+  (`vamp_dma_init`/`start_mm2s`/`start_s2mm`/`copy`) exists as an untested
+  prototype in the separate `AVED-gw` repo (branch `dma`); neither the DMA
+  registers nor an actual DDR data transfer have been exercised on real
+  hardware yet, and the DMA engine's DDR-facing ports aren't wired into the
+  NOC. Bringing this into GarageWorks needs a Chisel-side AXI4-Stream/Full
+  bundle+BFM (see the item above) and a matching cocotb/bridge API, designed
+  against the `Backend` abstraction so it isn't AVED/V80-specific
